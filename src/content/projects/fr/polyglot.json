@@ -1,0 +1,9 @@
+{
+  "name": "Polyglot",
+  "description": "Une application de bureau qui génère des sous-titres traduits en temps réel pour OBS, avec une superposition locale et un style personnalisable.",
+  "thumbnail": "/projects/project-polyglot.png",
+  "url": "https://github.com/Christopher2K/polyglot",
+  "publishingDate": "2026-11-28",
+  "tech": ["typescript", "rust", "nsh", "soniox", "obs"],
+  "type": "desktop"
+}

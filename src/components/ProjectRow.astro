@@ -9,6 +9,7 @@ import concentrationImage from "@/assets/projects/project-concentration.png";
 import protonDriveSyncImage from "@/assets/projects/project-proton-drive-sync.png";
 import tooltraceImage from "@/assets/projects/project-3d-print-grid-helpers.png";
 import signetImage from "@/assets/projects/project-signet.png";
+import polyglotImage from "@/assets/projects/project-polyglot.png";
 
 export interface Props {
   title: string;
@@ -41,6 +42,7 @@ const thumbnails = {
   "/projects/project-proton-drive-sync.png": protonDriveSyncImage,
   "/projects/project-3d-print-grid-helpers.png": tooltraceImage,
   "/projects/project-signet.png": signetImage,
+  "/projects/project-polyglot.png": polyglotImage,
 };
 const image = thumbnails[thumbnail as keyof typeof thumbnails] ?? askLiveImage;
 const domain = new URL(href).hostname;

@@ -1,0 +1,9 @@
+{
+  "name": "Polyglot",
+  "description": "A desktop app that provides real-time translated captions for OBS, with a local overlay and customizable caption styling.",
+  "thumbnail": "/projects/project-polyglot.png",
+  "url": "https://github.com/Christopher2K/polyglot",
+  "publishingDate": "2026-11-28",
+  "tech": ["typescript", "rust", "nsh", "soniox", "obs"],
+  "type": "desktop"
+}
