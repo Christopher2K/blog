@@ -26,3 +26,21 @@ pnpm-debug.log*
 
 # codegen
 styled-system/
+
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml
+
+# devenv
+.devenv*
+!.devenv.flake.nix
+devenv.local.nix
+devenv.local.yaml
+.direnv

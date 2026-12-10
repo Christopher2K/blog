@@ -1,0 +1,161 @@
+---
+title: My late 2026 AI setup
+description:
+  My AI setup and how I work, from a guy who DOES NOT have AI psychosis.
+tags: [ai, tooling, tools]
+publishingDate: 2026-12-09
+draft: true
+slug: 2026-ai-setup
+---
+
+import { Image } from "astro:assets";
+import threeBaldMen from "@/assets/my-ai-setup/three-bald-men.png";
+import t3CodeDesktop from "@/assets/my-ai-setup/t3-code-desktop.webp";
+import t3CodeMobile from "@/assets/my-ai-setup/t3-code-mobile.jpg";
+
+Funny to see how the game has changed. People used to ask me about my neovim
+setup, my gaming setup or even my streaming setup. Now, it's all about AI. What
+model do I use, what harness do I use, if I know this tool, that tool... It's
+just a different focus I guess and while I'm still a tooling kind of guy, I try
+to keep it simple. First of all because I don't have AI psychosis, and second
+because I actually get shit done, and I know most of you don't. I reminds me
+Notion psychosis, when people used to spend their energy in trying to get the
+best looking notion board, instead doing whatever the goal was. Anyway, let's
+dive into it.
+
+## What models?
+
+I don't want Anthropic and OpenAI to win. By that I mean, I don't what to live
+in a world where an AI duopoly is the norm. So I'm not - personaly - paying
+their models / subscriptions. I still need to get this sweet agentic boost and I
+found my middle ground:
+
+- [Kimi models](https://kimi.ai) (K3.1 / Kimi Code which is 2.8)
+- [DeepSeek](https://www.deepseek.com/en/) (v4.1 Flash 1017)
+
+It's fast enough, clever enough under extra guidance, and get the shit I need
+done in this agentic world. It's also cheap enough to run my personal agents
+fleet (we'll talk about that later in this post). Whenever I mention Kimi to
+midwits, I'm getting concerns like:
+
+> OMG it's CHINA!!!! AREN'T YOU CONCERNED ABOUT YOUR PRIVACY?????
+
+<Image
+  src={threeBaldMen}
+  alt="Three bald anime characters staring at each other, one with a hand on the other's shoulder"
+/>
+
+I'm sorry but you're a cuck if you think US companies are safe when it comes to
+privacy. I'm egalitarian, I give both US and China opportunity to get my data!
+
+How much I'm paying for that?
+
+- For Kimi, I'm on the the `Allegro` plan, for like $99/month
+- For DeepSeek, I'm paying `OpenCode Go+` at $40/month
+
+Why OpenCode Go? It's cheap, it's from a company I like a lot (shoutout to
+[Anomaly](https://anoma.ly)) and they often have special offer when you can test
+some stealth models for free with ZDR (Zero Data Retention). And, as a bonus, it
+does still fit into the idea of me trying to uplift smaller players.
+
+## What harness?
+
+I'm all about experimenting and I want to use the harness enabling me
+experimenting a lot. [OpenCode](https://opencode.ai) has been my daily driver
+since DAY 1. I was there before the drama about the name and I stayed after.
+It's a great tool and it's allowing me to not depends on big players. It's
+flexible enough, customizable enough and now widely used in a way that I always
+find specific documentation on how to integrate a random tool with it. It has
+both a TUI and a web / desktop application (being rewritten in Rust if that
+matters) and follow the client / server architecture, meaning that you could run
+the OpenCode server on a computer, and remotely connect an OpenCode client to
+that server, if you want / need to.
+
+I highly recommend people dig into it and it has been a joy to use. You can
+bring to it your favorite ~cuck~ subscription, even a Claude Code one through
+Claude Agents!
+
+## What skills ?
+
+**Stop using skills**. Like for real stop using so many of them. I have skills
+that are language specific, one per language, to give my clanker clues on how I
+like my code. I might have a specific per project when I want something to be
+done in a certain way. Keep that shit light, you don't need a bazillons skill I
+swear. Your agents in 2026 are clever enough.
+
+> If you're one of those people using skills, try to audit how much those skills
+> are used lol, you'd be surprised. There's even situations where you agent is
+> producing like way better code without them, just try it
+
+## What ADE ?
+
+ADE stands for
+[Agentic Development Environement](https://www.youtube.com/watch?v=kz1hATcz-q8).
+This is the direct evolution, in the AI world of what an IDE used to be.
+Basically a tool that close the gap between terminal, code editor, version
+management, and AI agents. You can expect a tool like that to help you keep
+track of what your agents are doing + some other goodies. An ADE calls and uses
+existing harnesses like OpenCode or ClaudeCode. The ADE I'm using right now is
+[T3 Code](https://t3.codes) from a famously known dev Theo.
+
+<Image
+  src={t3CodeDesktop}
+  alt="T3 Code desktop app running four subagents Claude, Codex, Muse and Gemini working in parallel on share link tasks"
+/>
+
+T3 allows me to keep track of the multiple context I'm dealing with at the same
+time. This is amazing when you're working on multiple stuff and multiple
+project. Code editor capabilities are limited but it allows me to start a
+terminal and start vim, so a terminal is actually enough for me. A big big thing
+is that `t3` can run as a server and multiple computers that you can link
+together. This give you the ability to have your own t3 cluster in a private
+tailscale network in order to communicate with it remotely, let's say from a
+PHONE!
+
+<Image
+  src={t3CodeMobile}
+  alt="Hand holding an Android phone running T3 Code, showing a thread about shipping a TestFlight build"
+/>
+
+And believe it or not that's a game changer (if you have the discipline to not
+constantly use it). I'm getting the same tool as the desktop on my phone, and
+mobile experience is pretty important to me.
+
+Few things that I'm missing:
+
+- The ability to group threads, as I'm working with the orchestrator-executor
+  model,
+- A kanban / todo in app, per project, so I can keep track of my work there,
+- Live activities / push notifications, available only if I use the 3rd party
+  service T3 Connect.
+
+  For those exact reasons I might actually build my own distributed ADE one day,
+  but not now.
+
+## Any other tools?
+
+### A model proxy / router
+
+I test a lot of stuff and I want all my AI tools to be able to access all the
+models I'm paying for. For that I'm using
+[Omniroute](https://www.omniroute.online/). This will give my inference tools a
+single endpoint to access all the models I'm using. There, I can bridge OpenCode
+Go, Kimi Code subscription, Z.AI subscription and even do funny stuff to
+optimize my token consumption or merge multiple models into a custom one.
+
+### A proxy for all remote MCPs
+
+[Neolectron](https://x.com/Neolectron) told me about this
+[Executor](https://executor.sh/) tool that is basically a huge gateway for all
+my MCP servers. I now have a single MCP to add to my OpenCode that will bridge
+everything else living on Executor. Pretty handy if you want a single MCP server
+to handle a myriad of others
+
+## How do I work ?
+
+1. Start a thread in T3 explaining what I'm aiming and what's the definition of
+   done
+2. Ask the thread to start N executors thread with a cheaper model
+3. Profit
+
+Simple and super efficient.
